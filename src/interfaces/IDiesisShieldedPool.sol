@@ -62,6 +62,7 @@ interface IDiesisShieldedPool {
 
     function DEPTH() external view returns (uint256);
 
+    /// @notice Exact length of one encrypted note: version (1), X-Wing (ML-KEM-768 and X25519)         ciphertext (1120), nonce (24) and sealed note (112).
     function ENCRYPTED_NOTE_BYTES() external view returns (uint256);
 
     function MAX_LEAVES() external view returns (uint256);

@@ -58,7 +58,11 @@ interface IDiesisPosition {
 
     error TooManyLockRecords();
 
+    error ValidatorInactive();
+
     error ValidatorMismatch();
+
+    error ValidatorSlashable();
 
     error ZeroAddress();
 

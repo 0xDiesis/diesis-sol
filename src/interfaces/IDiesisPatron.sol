@@ -55,12 +55,6 @@ interface IDiesisPatron {
 
     error ContractPaused();
 
-    error ECDSAInvalidSignature();
-
-    error ECDSAInvalidSignatureLength(uint256 length);
-
-    error ECDSAInvalidSignatureS(bytes32 s);
-
     error FeeExceedsReservation();
 
     error IncompleteReservationExit();

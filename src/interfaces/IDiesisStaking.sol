@@ -156,6 +156,8 @@ interface IDiesisStaking {
 
     error Unauthorized();
 
+    error ValidatorActive();
+
     error ValidatorAlreadyExists();
 
     error ValidatorInactive();
@@ -221,6 +223,8 @@ interface IDiesisStaking {
     event UnstakeCompleted(uint256 indexed tokenId, uint256 indexed toValidatorId, uint256 indexed requestId, uint256 amount, uint256 slashPenalty);
 
     event UnstakeRequested(uint256 indexed tokenId, uint256 indexed toValidatorId, uint256 indexed requestId, uint256 amount);
+
+    event ValidatorEvicted(uint256 indexed validatorId, address indexed operator, address indexed caller);
 
     event ValidatorRegistered(uint256 indexed validatorId, address indexed authority, uint256 atCheckpoint, uint256 atTime);
 
@@ -353,6 +357,10 @@ interface IDiesisStaking {
 
     function epochIdentityPage(uint64 epoch, uint256 cursor, uint256 limit) external view returns (ValidatorIdentityV1[] memory);
 
+    /// @notice Permissionlessly release a registration slot for an inactive validator whose exit delay has elapsed.
+    /// @dev Preserves historical NFT custody and slashing ledgers while freeing the bounded registration capacity.
+    function evictInactiveValidator(uint256 validatorId) external;
+
     function executeKeyRecovery(address oldAddress) external;
 
     /// @notice Monotonic exit-request sequence captured with each scheduled stake snapshot.
@@ -478,7 +486,9 @@ interface IDiesisStaking {
     /// @return tokenId the operator bond position NFT minted to msg.sender
     function registerValidator(bytes calldata pubkey) external payable returns (uint256 validatorId, uint256 tokenId);
 
-    function registerValidatorRoleKeys(uint256 validatorId, uint64 targetEpoch, RoleKeyBundle calldata keys, RoleProofBundle calldata proofs) external returns (bytes32 bundleId);
+    /// @notice see `IDiesisEpochAuthority.roleApproval`.
+    /// @param approval Signature by the validator's current ML-DSA key over this exact registration;
+    function registerValidatorRoleKeys(uint256 validatorId, uint64 targetEpoch, RoleKeyBundle calldata keys, RoleProofBundle calldata proofs, bytes calldata approval) external returns (bytes32 bundleId);
 
     /// @notice Bounded current registrations; retired IDs retain their original custody ledgers.
     function registeredValidatorIds() external view returns (uint256[] memory);
@@ -496,6 +506,10 @@ interface IDiesisStaking {
     /// @param requestId Caller-chosen request identifier (must be unique per tokenId).
     /// @param amount Wei to undelegate.
     function requestUnstakeForPosition(uint256 tokenId, uint256 requestId, uint256 amount) external;
+
+    /// @notice Let a validator that lost its ML-DSA key register `mlDsaPublicKeyHash` instead. registration, and the named key must approve it.
+    /// @dev The recovery authorizer cannot register keys itself: the operator must still submit the
+    function resetValidatorApprovalKey(uint256 validatorId, bytes32 mlDsaPublicKeyHash) external;
 
     /// @notice Latest checkpoint through which rewards have been settled for each position
     function rewardsAccruedThrough(uint256) external view returns (uint256);
