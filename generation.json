@@ -1,11 +1,11 @@
 {
-  "version": "0.9.3",
+  "version": "0.10.0",
   "target": "solidity",
   "contractsRevision": "784a7dd47eab541d72aa684e4bc352db291dbc82",
   "compilerVersion": "0.8.38+commit.e7a91fc7.solar.0.3.0",
   "generator": {
-    "sourceCommit": "fbf6f7468c952863f2318a450520ac0933cbd65d",
-    "packageIntegrity": "sha512-65WfWmjtwff3cP031oVM1ARmyFmeCuLvTPOjHzUccVYA+4nmbym5BzARO8oLkvhTQIwsXVDJlx1CZuOItdUHkg=="
+    "sourceCommit": "152e26da00f5f850deb5ff66e36c9de70a9f2b2b",
+    "packageIntegrity": "sha512-WJlSkF3gVdOua6zyN9uJEFBxY37cwe6YXU0Au/+t5wC6poK5i/ZV3w1oTgwyf0M+C2DEBbUyOIDsEU827+GOQQ=="
   },
   "contracts": [
     "IDiesisMarkets",

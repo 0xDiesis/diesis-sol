@@ -58,13 +58,13 @@ class GenerationTests(unittest.TestCase):
             binary = Path(directory) / "typegen"
             binary.write_text("#!/usr/bin/env python3\nprint('abi-typegen 0.7.0')\n")
             binary.chmod(0o755)
-            with self.assertRaisesRegex(ValueError, "0.9.3 is required"):
+            with self.assertRaisesRegex(ValueError, "0.10.0 is required"):
                 generate.expected_files(Path(directory), ROOT / "canonical.json", str(binary))
 
     def test_missing_source_artifacts_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             binary = Path(directory) / "typegen"
-            binary.write_text("#!/usr/bin/env python3\nprint('abi-typegen 0.9.3')\n")
+            binary.write_text("#!/usr/bin/env python3\nprint('abi-typegen 0.10.0')\n")
             binary.chmod(0o755)
             with self.assertRaisesRegex(ValueError, "expected one artifact for IDiesisMarkets.*found 0"):
                 generate.expected_files(Path(directory), ROOT / "canonical.json", str(binary))
@@ -73,7 +73,7 @@ class GenerationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             config = {
-                "version": "0.9.3",
+                "version": "0.10.0",
                 "target": "solidity",
                 "contracts": ["Simple"],
                 "contractsRevision": "test revision",
@@ -96,7 +96,7 @@ class GenerationTests(unittest.TestCase):
             binary.write_text(
                 "#!/usr/bin/env python3\n"
                 "import json, sys\nfrom pathlib import Path\n"
-                "if sys.argv[1] == '--version': print('abi-typegen 0.9.3'); sys.exit()\n"
+                "if sys.argv[1] == '--version': print('abi-typegen 0.10.0'); sys.exit()\n"
                 "source = next(Path(sys.argv[sys.argv.index('--artifacts') + 1]).rglob('Simple.json'))\n"
                 "doc = json.loads(source.read_text())['metadata']['output']['devdoc']['methods']['read()']['details']\n"
                 "out = Path(sys.argv[sys.argv.index('--out') + 1]); out.mkdir(parents=True)\n"
